@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cost-effectiveness and budget impact</title><meta name="description" content="Work out whether a treatment is worth its price, which inputs matter most, and what it would cost a payer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fff'/%3E%3Cpath d='M4 28V4M4 28h24' stroke='%231b2430' stroke-width='2'/%3E%3Cpath d='M7 24l7-8 5 4 8-11' fill='none' stroke='%231b4f9c' stroke-width='3'/%3E%3Ccircle cx='27' cy='9' r='3' fill='%23a8550c'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#edeff3;--card:#fff;--ink:#1b2430;--soft:#5b6878;--line:#d5dce5;--rule:#e9edf2;--new:#1b4f9c;--old:#a8550c;--good:#18694a;--bad:#a8201a;--chip:#e7eefa;--abg:#fdf1de;--am:#8a5300;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#18202a;--ink:#e7edf4;--soft:#9fb0c2;--line:#2e3c4b;--rule:#222d3a;--new:#7cb2f0;--old:#f0a95e;--good:#5fcc9f;--bad:#ff968d;--chip:#1d2d42;--abg:#3a2a12;--am:#f0b860;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Optima,Candara,"Gill Sans","Gill Sans MT","Segoe UI",system-ui,Roboto,sans-serif;font-variant-numeric:tabular-nums lining-nums}h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--new);outline-offset:2px}.soft{color:var(--soft)}.sm{font-size:.875rem;line-height:1.45}
+input,select,th,td,.num{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main,footer{max-width:1150px;margin:0 auto;padding:0 26px}h1{font-size:1.0625rem;font-weight:600;padding:22px 0 0}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:16px 44px;align-items:center;padding:14px 0 24px;border-bottom:1px solid var(--line)}
+.icer{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;font-weight:600;letter-spacing:-.02em}.icer span{display:block;font-size:.95rem;font-weight:400;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.9375rem;background:var(--chip)}.chip.y{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}.chip.n{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.lede{max-width:56ch;line-height:1.5}.lede+.chip{margin-top:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 26px;margin:20px 0}h2{font-size:1.375rem;font-weight:600;line-height:1.25}h2+p{max-width:76ch;margin-top:4px}h3{font-size:.8125rem;font-weight:600;margin-top:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+input[type=text],select{width:100%;min-width:0;min-height:40px;background:var(--card);border:1px solid var(--soft);border-radius:5px;padding:6px 9px;font-size:.9375rem}input[aria-invalid=true]{border:2px solid var(--bad)}
+.arms{display:grid;grid-template-columns:minmax(150px,1.5fr) 1fr 1fr;gap:8px 16px;align-items:center;margin-top:10px}.arms .hd{font-weight:600;font-size:.9375rem;padding-bottom:4px;border-bottom:2px solid var(--line)}.arms .hd.n{color:var(--new);border-color:var(--new)}.arms .hd.o{color:var(--old);border-color:var(--old)}
+.arms label{display:contents}.arms .lab{font-size:.9375rem;line-height:1.3}.arms .lab small{display:block;color:var(--soft);font-size:.8125rem}.wu{display:flex;align-items:center;gap:6px}.wu i{font-style:normal;color:var(--soft);font-size:.875rem}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px 22px;margin-top:16px}.set label{display:flex;flex-direction:column}.set b{font-weight:600;font-size:.9375rem;line-height:1.3}.set small{color:var(--soft);line-height:1.35;margin:2px 0 6px;font-size:.8125rem}.set .u{margin-top:auto;display:flex;gap:7px;align-items:center}.set .u i{font-style:normal;color:var(--soft);white-space:nowrap;font-size:.875rem}
+.btn{background:var(--card);border:1px solid var(--soft);border-radius:5px;padding:7px 14px;min-height:40px;font-size:.9375rem}.btn:hover{border-color:var(--ink)}.lk{background:none;border:0;padding:0;color:var(--new);text-decoration:underline;text-underline-offset:3px}.row{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.err{color:var(--bad);font-weight:600;margin-top:12px}.err:empty{display:none}.note{background:var(--abg);color:var(--am);padding:9px 13px;border-radius:5px;margin-top:14px;max-width:86ch}
+.tw{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:.9375rem}th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-weight:600;font-size:.875rem;white-space:normal;vertical-align:bottom;line-height:1.25;border-bottom:1px solid var(--soft)}th.l,td.l{text-align:left;padding-left:4px}tr.tot td{font-weight:600;border-top:1px solid var(--soft)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}.ch{position:relative}.ch svg{display:block;width:100%;height:auto}.ch text{fill:var(--soft);font-size:12.5px;font-family:"Segoe UI",system-ui,sans-serif}.ch text.s{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.tip{position:absolute;background:var(--ink);color:var(--card);border-radius:5px;padding:7px 11px;font-size:.875rem;line-height:1.4;pointer-events:none;top:4px;white-space:nowrap;font-family:"Segoe UI",system-ui,sans-serif}
+.key{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:8px;font-size:.875rem;color:var(--soft)}.key span:before{content:"";display:inline-block;width:18px;height:10px;margin-right:6px;border-radius:2px;background:var(--c);opacity:var(--o,1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}.cards div{border:1px solid var(--line);border-radius:6px;padding:12px 14px}.cards b{display:block;font-size:1.3125rem;font-weight:600;line-height:1.2}.cards span{font-size:.8125rem;color:var(--soft)}
+.upt{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:12px}.upt label{display:flex;flex-direction:column;font-size:.8125rem;color:var(--soft)}
+footer{padding-bottom:36px;color:var(--soft);font-size:.875rem}footer p{max-width:94ch;margin-top:8px}
+@media(max-width:800px){main,footer{padding:0 14px}section{padding:18px 14px}.hero{grid-template-columns:1fr;gap:10px}.duo{grid-template-columns:1fr;gap:22px}.arms{grid-template-columns:1fr 1fr;gap:6px 12px}.arms .lab{grid-column:1/-1;margin-top:8px}.arms .hd{font-size:.875rem}th,td{padding:7px 7px;font-size:.875rem}table{min-width:460px}}
+</style></head><body><main id="main"></main>
+<footer><p>For learning and planning only. Every number you see first is made up, not evidence. A real submission needs clinical data, published costs and utilities, validation and a written report. Proof of concept, not validated.</p>
+<p>A three-state Markov model (stable, worse, dead) with a half-cycle correction and discounting. Everything runs in your browser and nothing is sent anywhere.</p></footer>
+<script type="module">
+/*CORE*/
+/*APP*/
+</script></body></html>

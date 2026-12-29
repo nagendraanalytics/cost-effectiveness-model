@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cost-effectiveness and budget impact</title><meta name="description" content="Work out whether a treatment is worth its price, which inputs matter most, and what it would cost a payer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fff'/%3E%3Cpath d='M4 28V4M4 28h24' stroke='%231b2430' stroke-width='2'/%3E%3Cpath d='M7 24l7-8 5 4 8-11' fill='none' stroke='%231b4f9c' stroke-width='3'/%3E%3Ccircle cx='27' cy='9' r='3' fill='%23a8550c'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#edeff3;--card:#fff;--ink:#1b2430;--soft:#5b6878;--line:#d5dce5;--rule:#e9edf2;--new:#1b4f9c;--old:#a8550c;--good:#18694a;--bad:#a8201a;--chip:#e7eefa;--abg:#fdf1de;--am:#8a5300;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#18202a;--ink:#e7edf4;--soft:#9fb0c2;--line:#2e3c4b;--rule:#222d3a;--new:#7cb2f0;--old:#f0a95e;--good:#5fcc9f;--bad:#ff968d;--chip:#1d2d42;--abg:#3a2a12;--am:#f0b860;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Optima,Candara,"Gill Sans","Gill Sans MT","Segoe UI",system-ui,Roboto,sans-serif;font-variant-numeric:tabular-nums lining-nums}h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--new);outline-offset:2px}.soft{color:var(--soft)}.sm{font-size:.875rem;line-height:1.45}
+input,select,th,td,.num{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main,footer{max-width:1150px;margin:0 auto;padding:0 26px}h1{font-size:1.0625rem;font-weight:600;padding:22px 0 0}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:16px 44px;align-items:center;padding:14px 0 24px;border-bottom:1px solid var(--line)}
+.icer{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;font-weight:600;letter-spacing:-.02em}.icer span{display:block;font-size:.95rem;font-weight:400;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.9375rem;background:var(--chip)}.chip.y{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}.chip.n{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.lede{max-width:56ch;line-height:1.5}.lede+.chip{margin-top:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 26px;margin:20px 0}h2{font-size:1.375rem;font-weight:600;line-height:1.25}h2+p{max-width:76ch;margin-top:4px}h3{font-size:.8125rem;font-weight:600;margin-top:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+input[type=text],select{width:100%;min-width:0;min-height:40px;background:var(--card);border:1px solid var(--soft);border-radius:5px;padding:6px 9px;font-size:.9375rem}input[aria-invalid=true]{border:2px solid var(--bad)}
+.arms{display:grid;grid-template-columns:minmax(150px,1.5fr) 1fr 1fr;gap:8px 16px;align-items:center;margin-top:10px}.arms .hd{font-weight:600;font-size:.9375rem;padding-bottom:4px;border-bottom:2px solid var(--line)}.arms .hd.n{color:var(--new);border-color:var(--new)}.arms .hd.o{color:var(--old);border-color:var(--old)}
+.arms label{display:contents}.arms .lab{font-size:.9375rem;line-height:1.3}.arms .lab small{display:block;color:var(--soft);font-size:.8125rem}.wu{display:flex;align-items:center;gap:6px}.wu i{font-style:normal;color:var(--soft);font-size:.875rem}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px 22px;margin-top:16px}.set label{display:flex;flex-direction:column}.set b{font-weight:600;font-size:.9375rem;line-height:1.3}.set small{color:var(--soft);line-height:1.35;margin:2px 0 6px;font-size:.8125rem}.set .u{margin-top:auto;display:flex;gap:7px;align-items:center}.set .u i{font-style:normal;color:var(--soft);white-space:nowrap;font-size:.875rem}
+.btn{background:var(--card);border:1px solid var(--soft);border-radius:5px;padding:7px 14px;min-height:40px;font-size:.9375rem}.btn:hover{border-color:var(--ink)}.lk{background:none;border:0;padding:0;color:var(--new);text-decoration:underline;text-underline-offset:3px}.row{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.err{color:var(--bad);font-weight:600;margin-top:12px}.err:empty{display:none}.note{background:var(--abg);color:var(--am);padding:9px 13px;border-radius:5px;margin-top:14px;max-width:86ch}
+.tw{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:.9375rem}th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-weight:600;font-size:.875rem;white-space:normal;vertical-align:bottom;line-height:1.25;border-bottom:1px solid var(--soft)}th.l,td.l{text-align:left;padding-left:4px}tr.tot td{font-weight:600;border-top:1px solid var(--soft)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}.ch{position:relative}.ch svg{display:block;width:100%;height:auto}.ch text{fill:var(--soft);font-size:12.5px;font-family:"Segoe UI",system-ui,sans-serif}.ch text.s{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.tip{position:absolute;background:var(--ink);color:var(--card);border-radius:5px;padding:7px 11px;font-size:.875rem;line-height:1.4;pointer-events:none;top:4px;white-space:nowrap;font-family:"Segoe UI",system-ui,sans-serif}
+.key{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:8px;font-size:.875rem;color:var(--soft)}.key span:before{content:"";display:inline-block;width:18px;height:10px;margin-right:6px;border-radius:2px;background:var(--c);opacity:var(--o,1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}.cards div{border:1px solid var(--line);border-radius:6px;padding:12px 14px}.cards b{display:block;font-size:1.3125rem;font-weight:600;line-height:1.2}.cards span{font-size:.8125rem;color:var(--soft)}
+.upt{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:12px}.upt label{display:flex;flex-direction:column;font-size:.8125rem;color:var(--soft)}
+footer{padding-bottom:36px;color:var(--soft);font-size:.875rem}footer p{max-width:94ch;margin-top:8px}
+@media(max-width:800px){main,footer{padding:0 14px}section{padding:18px 14px}.hero{grid-template-columns:1fr;gap:10px}.duo{grid-template-columns:1fr;gap:22px}.arms{grid-template-columns:1fr 1fr;gap:6px 12px}.arms .lab{grid-column:1/-1;margin-top:8px}.arms .hd{font-size:.875rem}th,td{padding:7px 7px;font-size:.875rem}table{min-width:460px}}
+</style></head><body><main id="main"></main>
+<footer><p>For learning and planning only. Every number you see first is made up, not evidence. A real submission needs clinical data, published costs and utilities, validation and a written report. Proof of concept, not validated.</p>
+<p>A three-state Markov model (stable, worse, dead) with a half-cycle correction and discounting. Everything runs in your browser and nothing is sent anywhere.</p></footer>
+<script type="module">
+// Three-state Markov cost-effectiveness model (stable, progressed, dead) with a half-cycle correction,
+// plus one-way sensitivity, probabilistic uncertainty and a budget impact model.
+const STATES = ["Stable", "Progressed", "Dead"];
+const yearly = (p, cycleYears) => 1 - (1 - p) ** cycleYears;   // a yearly chance over a shorter cycle
+const disc = (rate, t) => 1 / (1 + rate) ** t;
+
+// arm: {pProg, pDieStable, pDieProg, cStable, cProg, cDrug, drugYears, uStable, uProg, cDeath}
+function trace(arm, s) {
+  const n = Math.round(s.years / s.cycle), rows = [];
+  let st = 1, pr = 0, dead = 0, cost = 0, qaly = 0, lifeY = 0, timeProg = 0;
+  const pP = yearly(arm.pProg, s.cycle), pDS = yearly(arm.pDieStable, s.cycle), pDP = yearly(arm.pDieProg, s.cycle), stay = Math.max(0, 1 - pP - pDS);
+  for (let i = 0; i < n; i++) {
+    const t = i * s.cycle, mid = t + s.cycle / 2, dC = disc(s.dCost, mid), dQ = disc(s.dBen, mid);
+    rows.push({ t, st, pr, dead, live: st + pr, cost, qaly });
+    const nSt = st * stay, nPr = pr * (1 - pDP) + st * pP, toDead = st * pDS + pr * pDP;
+    const avgS = (st + nSt) / 2, avgP = (pr + nPr) / 2, onDrug = mid < arm.drugYears ? 1 : 0;   // half-cycle correction
+    cost += dC * (s.cycle * (avgS * arm.cStable + avgP * arm.cProg + avgS * onDrug * arm.cDrug) + toDead * arm.cDeath);
+    qaly += dQ * s.cycle * (avgS * arm.uStable + avgP * arm.uProg);
+    lifeY += s.cycle * (avgS + avgP); timeProg += s.cycle * avgP;
+    st = nSt; pr = nPr; dead += toDead;
+  }
+  rows.push({ t: n * s.cycle, st, pr, dead, live: st + pr, cost, qaly });
+  return { cost, qaly, lifeY, timeProg, rows, alive: st + pr };
+}
+function compare(nw, old, s) {
+  const a = trace(nw, s), b = trace(old, s), dCost = a.cost - b.cost, dQaly = a.qaly - b.qaly;
+  const icer = Math.abs(dQaly) < 1e-12 ? null : dCost / dQaly;
+  const dominant = dCost <= 0 && dQaly >= 0, dominated = dCost >= 0 && dQaly <= 0;
+  return { a, b, dCost, dQaly, icer, dominant, dominated, nmb: (k) => dQaly * k - dCost, good: (k) => dQaly * k - dCost > 0 };
+}
+// The drug price that makes the treatment exactly worth it at a threshold.
+function breakEven(nw, old, s, k) {
+  const at = (price) => { const r = compare({ ...nw, cDrug: price }, old, s); return r.nmb(k); };
+  let lo = 0, hi = Math.max(1, nw.cDrug * 4 + 1000);
+  if (at(0) < 0) return null;   // not worth it even free
+  for (let i = 0; i < 60 && at(hi) > 0; i++) hi *= 2;
+  for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (at(mid) > 0) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+// One input at a time, low and high, measured by net monetary benefit.
+function oneWay(nw, old, s, k, ranges) {
+  const base = compare(nw, old, s).nmb(k);
+  return ranges.map((r) => {
+    const mk = (v) => { const a = { ...nw }, b = { ...old }, set = { ...s }; if (r.where === "new") a[r.key] = v; else if (r.where === "old") b[r.key] = v; else if (r.where === "both") { a[r.key] = v; b[r.key] = v; } else set[r.key] = v; return compare(a, b, set).nmb(k); };
+    const lo = mk(r.lo), hi = mk(r.hi); return { ...r, lo: Math.min(lo, hi), hi: Math.max(lo, hi), loIn: r.lo, hiIn: r.hi, swing: Math.abs(hi - lo), base };
+  }).sort((x, y) => y.swing - x.swing);
+}
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296; }; }
+const normal = (r) => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r());
+function gammaDraw(k, r) { if (k < 1) return gammaDraw(k + 1, r) * r() ** (1 / k); const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { const x = normal(r), v = (1 + c * x) ** 3; if (v > 0 && Math.log(r()) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v; } }
+const betaDraw = (a, b, r) => { const x = gammaDraw(a, r); return x / (x + gammaDraw(b, r)); };
+// A beta distribution with the mean and spread implied by "as if seen in n patients".
+const betaFrom = (mean, n) => [Math.max(0.001, mean * n), Math.max(0.001, (1 - mean) * n)];
+// A gamma distribution with the given mean and relative spread.
+const gammaFrom = (mean, cv) => { const k = 1 / (cv * cv); return [k, mean / k]; };
+
+function psa(nw, old, s, k, u, n = 1000, seed = 7) {
+  const r = rng(seed), pts = []; let good = 0, sumC = 0, sumQ = 0;
+  for (let i = 0; i < n; i++) {
+    const draw = (arm, src) => ({ ...arm,
+      pProg: u.probN ? betaDraw(...betaFrom(Math.min(0.999, src.pProg), u.probN), r) : src.pProg,
+      pDieStable: u.probN ? betaDraw(...betaFrom(Math.min(0.999, src.pDieStable), u.probN), r) : src.pDieStable,
+      pDieProg: u.probN ? betaDraw(...betaFrom(Math.min(0.999, src.pDieProg), u.probN), r) : src.pDieProg,
+      cStable: u.costCv ? gammaPick(src.cStable, u.costCv, r) : src.cStable,
+      cProg: u.costCv ? gammaPick(src.cProg, u.costCv, r) : src.cProg,
+      cDrug: u.costCv ? gammaPick(src.cDrug, u.costCv, r) : src.cDrug,
+      uStable: u.utilN ? betaDraw(...betaFrom(Math.min(0.999, Math.max(0.001, src.uStable)), u.utilN), r) : src.uStable,
+      uProg: u.utilN ? betaDraw(...betaFrom(Math.min(0.999, Math.max(0.001, src.uProg)), u.utilN), r) : src.uProg });
+    const c = compare(draw(nw, nw), draw(old, old), s); pts.push([c.dQaly, c.dCost]); sumC += c.dCost; sumQ += c.dQaly; if (c.nmb(k) > 0) good++;
+  }
+  return { pts, pGood: good / n, meanCost: sumC / n, meanQaly: sumQ / n };
+}
+const gammaPick = (mean, cv, r) => mean <= 0 ? mean : gammaDraw(1 / (cv * cv), r) * mean * cv * cv;
+const acceptability = (pts, ks) => ks.map((k) => [k, pts.reduce((a, [q, c]) => a + (q * k - c > 0 ? 1 : 0), 0) / pts.length]);
+
+// Budget impact: who is eligible, how many take it up, and what the payer pays each year.
+function impact(b, nw, old, s) {
+  const rows = []; let totalNew = 0, totalOld = 0;
+  // Average yearly cost per patient over the payer's own window, undiscounted, so a drug taken for
+  // only the first years still shows its weight.
+  const win = Math.max(1e-9, Math.min(s.years, b.years)), avg = (arm) => trace(arm, { ...s, years: win, dCost: 0, dBen: 0 }).cost / win;
+  const eligible = b.population * b.share, perNew = avg(nw), perOld = avg(old);
+  for (let y = 0; y < b.years; y++) {
+    const pop = eligible * (1 + b.growth) ** y, take = Math.min(1, b.uptake[y] ?? b.uptake.at(-1) ?? 0);
+    const withNew = pop * (take * perNew + (1 - take) * perOld), without = pop * perOld;
+    rows.push({ year: y + 1, pop, take, withNew, without, diff: withNew - without, perPatient: perNew - perOld });
+    totalNew += withNew; totalOld += without;
+  }
+  return { rows, eligible, perNew, perOld, totalNew, totalOld, diff: totalNew - totalOld };
+}
+function problems(d) {
+  const e = [], bad = (k, t) => e.push([k, t]), pr = (v) => v >= 0 && v <= 1, money = (v) => v >= 0 && v <= 1e9;
+  if (!(d.s.years > 0 && d.s.years <= 100)) bad("years", "The time horizon should be from 0 to 100 years.");
+  if (!([0.25, 0.5, 1].includes(d.s.cycle))) bad("cycle", "Choose a cycle length.");
+  if (!pr(d.s.dCost)) bad("dCost", "The discount rate for costs should be from 0 to 100%."); if (!pr(d.s.dBen)) bad("dBen", "The discount rate for health should be from 0 to 100%.");
+  if (!(d.k >= 0 && d.k <= 1e9)) bad("k", "Willingness to pay should be an amount from 0 up.");
+  for (const [arm, w] of [[d.nw, "new"], [d.old, "old"]]) {
+    const P = (k, t) => { if (!pr(arm[k])) bad(`${w}-${k}`, `${t} should be from 0 to 100%.`); };
+    P("pProg", "Chance of getting worse"); P("pDieStable", "Chance of dying while stable"); P("pDieProg", "Chance of dying once worse"); P("uStable", "Quality of life while stable"); P("uProg", "Quality of life once worse");
+    if (arm.pProg + arm.pDieStable > 1) bad(`${w}-pProg`, "Getting worse and dying while stable cannot add up to more than 100% a year.");
+    for (const [k, t] of [["cStable", "Cost while stable"], ["cProg", "Cost once worse"], ["cDrug", "Drug cost"], ["cDeath", "One-off cost at death"]]) if (!money(arm[k])) bad(`${w}-${k}`, `${t} should be an amount from 0 up.`);
+    if (!(arm.drugYears >= 0 && arm.drugYears <= 100)) bad(`${w}-drugYears`, "Years on the drug should be from 0 to 100.");
+    if (arm.uProg > arm.uStable + 1e-9) bad(`${w}-uProg`, "Quality of life once worse is higher than while stable. Check that.");
+  }
+  if (!(Number.isInteger(d.b.population) && d.b.population >= 0 && d.b.population <= 1e9)) bad("population", "The population should be a whole number from 0 up.");
+  if (!pr(d.b.share)) bad("share", "The eligible share should be from 0 to 100%."); if (!(d.b.growth >= -0.5 && d.b.growth <= 1)) bad("growth", "Population growth should be from −50 to 100% a year.");
+  d.b.uptake.forEach((v, i) => { if (!pr(v)) bad(`up${i}`, `Uptake in year ${i + 1} should be from 0 to 100%.`); });
+  if (!(d.u.probN >= 0 && d.u.probN <= 1e6)) bad("probN", "Patients behind the chances should be 0 or more."); if (!(d.u.utilN >= 0 && d.u.utilN <= 1e6)) bad("utilN", "Patients behind the quality-of-life values should be 0 or more.");
+  if (!(d.u.costCv >= 0 && d.u.costCv <= 3)) bad("costCv", "Cost uncertainty should be from 0 to 300%.");
+  return e;
+}
+
+const $ = (s, r = document) => r.querySelector(s), KEY = "cea-v1", X = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const CUR = [["$", "US dollar", "en-US"], ["€", "Euro", "de-DE"], ["£", "Pound", "en-GB"], ["₹", "Rupee", "en-IN"], ["", "No symbol", "en-US"]];
+const ARM = [["pProg", "Gets worse", "Chance in a year, while stable", "%"], ["pDieStable", "Dies while stable", "Chance in a year", "%"], ["pDieProg", "Dies once worse", "Chance in a year", "%"], ["uStable", "Quality of life, stable", "1 is full health, 0 is death"], ["uProg", "Quality of life, worse", ""], ["cStable", "Care cost, stable", "A year, not counting the drug"], ["cProg", "Care cost, worse", "A year"], ["cDrug", "Drug cost", "A year, while on it"], ["drugYears", "Years on the drug", "", "years"], ["cDeath", "One-off cost at death", ""]];
+const PCT = new Set(["pProg", "pDieStable", "pDieProg", "uStable", "uProg"]);
+const BASE = () => ({ cur: "0", years: "20", cycle: "0.5", dCost: "3.5", dBen: "3.5", k: "50000",
+  nw: { pProg: "18", pDieStable: "2", pDieProg: "30", uStable: "78", uProg: "55", cStable: "4200", cProg: "9800", cDrug: "52000", drugYears: "2", cDeath: "6500" },
+  old: { pProg: "30", pDieStable: "2", pDieProg: "32", uStable: "74", uProg: "55", cStable: "3100", cProg: "9800", cDrug: "1800", drugYears: "1.2", cDeath: "6500" },
+  population: "1000000", share: "0.4", growth: "2", uptake: ["5", "15", "30", "45", "55"], probN: "200", utilN: "200", costCv: "20", runs: "1000" });
+const TOP = ["cur", "years", "cycle", "dCost", "dBen", "k", "population", "share", "growth", "probN", "utilN", "costCv", "runs"];
+const clean = (o) => { const s = BASE(); for (const k of TOP) if (typeof o[k] === "string") s[k] = o[k].slice(0, 16); for (const g of ["nw", "old"]) if (o[g] && typeof o[g] === "object") for (const [k] of ARM) if (typeof o[g][k] === "string") s[g][k] = o[g][k].slice(0, 16); if (Array.isArray(o.uptake) && o.uptake.length === 5) s.uptake = o.uptake.map((v) => String(v ?? "").slice(0, 8)); return s; };
+let S; try { S = clean(JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = BASE(); }
+const num = (t) => /^\s*-?(\d+\.?\d*|\.\d+)\s*$/.test(t) ? Number(t) : NaN, save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private window */ } };
+const armOf = (g) => Object.fromEntries(ARM.map(([k]) => [k, PCT.has(k) ? num(S[g][k]) / 100 : num(S[g][k])]));
+const read = () => ({ nw: armOf("nw"), old: armOf("old"), s: { years: num(S.years), cycle: num(S.cycle), dCost: num(S.dCost) / 100, dBen: num(S.dBen) / 100 }, k: num(S.k),
+  b: { population: num(S.population), share: num(S.share) / 100, growth: num(S.growth) / 100, years: 5, uptake: S.uptake.map((v) => num(v) / 100) },
+  u: { probN: num(S.probN), utilN: num(S.utilN), costCv: num(S.costCv) / 100 } });
+const sym = () => CUR[+S.cur][0], loc = () => CUR[+S.cur][2];
+const money = (v) => (v < 0 ? "−" : "") + sym() + Math.round(Math.abs(v)).toLocaleString(loc());
+const short = (v) => { const a = Math.abs(v), IN = loc() === "en-IN", sg = v < 0 ? "−" : "";
+  const [d, u] = IN ? (a >= 1e7 ? [a / 1e7, " Cr"] : a >= 1e5 ? [a / 1e5, " L"] : a >= 1e4 ? [a / 1e3, "k"] : [a, ""]) : (a >= 1e9 ? [a / 1e9, "bn"] : a >= 1e6 ? [a / 1e6, "m"] : a >= 1e4 ? [a / 1e3, "k"] : [a, ""]);
+  return sg + sym() + (u ? (d < 10 ? d.toFixed(1) : Math.round(d).toLocaleString(loc())) : Math.round(d).toLocaleString(loc())) + u; };
+const n2 = (v) => (Math.round(v * 100) / 100).toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }), n0 = (v) => Math.round(v).toLocaleString(loc());
+const pcx = (v) => `${Math.round(v * 1000) / 10}%`, pc = (v) => v > 0 && v < 0.005 ? "under 1%" : v < 1 && v > 0.995 ? "over 99%" : `${Math.round(v * 100)}%`, yrs = (v) => `${Math.round(v * 10) / 10} year${Math.round(v * 10) / 10 === 1 ? "" : "s"}`;
+let view = null, timer = 0;
+
+const F = (k, l, h, u = "", g = null) => { const v = g ? S[g][k] : S[k], id = g ? `${g}-${k}` : k; return `<label><b>${X(l)}</b><small>${h}</small><span class="u"><input type="text" inputmode="decimal" id="i-${id}" ${g ? `data-g="${g}" data-k="${k}"` : `data-k="${k}"`} value="${X(v)}" autocomplete="off">${u ? `<i>${u}</i>` : ""}</span></label>`; };
+function page() {
+  $("#main").innerHTML = `<h1>Cost-effectiveness and budget impact</h1>
+  <div class="hero"><p class="icer" id="icer"></p><div><p class="lede" id="lede"></p><p id="verdict"></p></div></div>
+  <section><h2>The two treatments</h2><p class="soft">All of these are made up. Replace them with your own. Chances are for one year and are turned into cycle chances inside the model.</p>
+  <div class="arms"><span></span><span class="hd n">New treatment</span><span class="hd o">Current care</span>
+  ${ARM.map(([k, l, h, u]) => `<span class="lab">${l}${h ? `<small>${h}</small>` : ""}</span>${["nw", "old"].map((g) => `<span class="wu"><input type="text" inputmode="decimal" id="i-${g}-${k}" data-g="${g}" data-k="${k}" value="${X(S[g][k])}" aria-label="${l}, ${g === "nw" ? "new treatment" : "current care"}" autocomplete="off">${u === "%" || PCT.has(k) ? '<i>%</i>' : u ? `<i>${u}</i>` : ""}</span>`).join("")}`).join("")}</div>
+  <h3>Settings</h3><div class="set">${F("years", "Time horizon", "How long to follow patients", "years")}<label><b>Cycle length</b><small>How often patients can move</small><span class="u"><select data-k="cycle" id="i-cycle">${[["0.25", "3 months"], ["0.5", "6 months"], ["1", "1 year"]].map(([v, t]) => `<option value="${v}" ${S.cycle === v ? "selected" : ""}>${t}</option>`).join("")}</select></span></label>
+  ${F("dCost", "Discount, costs", "A year", "%")}${F("dBen", "Discount, health", "A year", "%")}${F("k", "Willingness to pay", "Per extra QALY", sym() || "")}<label><b>Currency</b><small>Symbol only, no conversion</small><span class="u"><select data-k="cur" id="i-cur">${CUR.map((c, i) => `<option value="${i}" ${+S.cur === i ? "selected" : ""}>${c[0] ? `${c[0]} ${c[1]}` : c[1]}</option>`).join("")}</select></span></label></div><p class="err" id="err" role="alert"></p></section>
+  <section><h2>Results</h2><p class="soft">Per patient, over the whole time horizon, discounted.</p><div class="tw" id="res"></div><div id="rnote"></div>
+  <h3>Where patients are over time</h3><div class="duo"><div class="ch" id="tn"></div><div class="ch" id="to"></div></div></section>
+  <section><h2>What moves the answer</h2><p class="soft">Each input is taken to a low and a high value on its own. The bars show net benefit at your willingness to pay: anything right of the line is worth it.</p><div class="ch" id="tor"></div></section>
+  <section><h2>How sure can you be</h2><p class="soft">Many runs with every input drawn from a range, to show how much the answer could move.</p>
+  <div class="set">${F("probN", "Patients behind the chances", "Higher means more certain")}${F("utilN", "Patients behind the quality of life", "Higher means more certain")}${F("costCv", "Cost uncertainty", "Spread around each cost", "%")}${F("runs", "Runs", "More is smoother but slower")}</div><p class="err" id="uerr" role="alert"></p>
+  <div class="duo"><div class="ch" id="plane"></div><div class="ch" id="ceac"></div></div><div id="unote"></div></section>
+  <section><h2>What it would cost a payer</h2><p class="soft">Over five years, for a population you cover. Costs here are average yearly costs per patient over these five years, not discounted.</p>
+  <div class="set">${F("population", "People covered", "")}${F("share", "Share eligible", "", "%")}${F("growth", "Population growth", "A year", "%")}</div>
+  <h3>Share of eligible patients on the new treatment</h3><div class="upt">${S.uptake.map((v, i) => `<label>Year ${i + 1}<span class="u"><input type="text" inputmode="decimal" id="i-up${i}" data-u="${i}" value="${X(v)}" aria-label="Uptake in year ${i + 1}" autocomplete="off"><i>%</i></span></label>`).join("")}</div>
+  <div class="tw" id="bi"></div><div class="ch" id="bich"></div></section>
+  <div class="row"><button class="btn" data-a="copy">Copy the summary</button><button class="lk" data-a="reset">Start again with the example</button><span id="said" role="status" class="soft"></span></div>`; run();
+}
+const SENS = () => { const d = read(); return [
+  { key: "cDrug", where: "new", name: "Drug cost", lo: d.nw.cDrug * 0.5, hi: d.nw.cDrug * 1.5, fmt: money },
+  { key: "pProg", where: "new", name: "Gets worse, new treatment", lo: d.nw.pProg * 0.7, hi: Math.min(0.99, d.nw.pProg * 1.3), fmt: pc },
+  { key: "pProg", where: "old", name: "Gets worse, current care", lo: d.old.pProg * 0.7, hi: Math.min(0.99, d.old.pProg * 1.3), fmt: pc },
+  { key: "uStable", where: "new", name: "Quality of life while stable, new", lo: Math.max(0, d.nw.uStable - 0.1), hi: Math.min(1, d.nw.uStable + 0.1), fmt: (v) => n2(v) },
+  { key: "uProg", where: "both", name: "Quality of life once worse", lo: Math.max(0, d.nw.uProg - 0.15), hi: Math.min(1, d.nw.uProg + 0.15), fmt: (v) => n2(v) },
+  { key: "cProg", where: "both", name: "Care cost once worse", lo: d.nw.cProg * 0.5, hi: d.nw.cProg * 1.5, fmt: money },
+  { key: "drugYears", where: "new", name: "Years on the drug", lo: Math.max(0, d.nw.drugYears - 1), hi: d.nw.drugYears + 1, fmt: yrs },
+  { key: "pDieProg", where: "both", name: "Dies once worse", lo: d.nw.pDieProg * 0.7, hi: Math.min(0.99, d.nw.pDieProg * 1.3), fmt: pc },
+  { key: "dBen", where: "set", name: "Discount on health", lo: 0, hi: 0.06, fmt: pc },
+]; };
+function run() {
+  save(); const d = read(), e = problems(d);
+  document.querySelectorAll("[data-k],[data-u]").forEach((i) => i.setAttribute("aria-invalid", e.some(([k]) => i.id === `i-${k}`)));
+  const main = e.filter(([k]) => !/^(population|share|growth|up\d|probN|utilN|costCv)$/.test(k));
+  $("#err").textContent = [...new Set(main.map((v) => v[1]))].join(" ");
+  $("#uerr").textContent = [...new Set(e.filter(([k]) => /^(probN|utilN|costCv)$/.test(k)).map((v) => v[1]))].join(" ");
+  if (main.length) { view = null; $("#icer").innerHTML = `<span>Cost per extra QALY</span>—`; $("#lede").textContent = [...new Set(main.map((v) => v[1]))][0]; $("#verdict").innerHTML = ""; for (const k of ["res", "rnote", "tn", "to", "tor", "plane", "ceac", "unote", "bi", "bich"]) $(`#${k}`).innerHTML = ""; return; }
+  const r = compare(d.nw, d.old, d.s), be = breakEven(d.nw, d.old, d.s, d.k); view = { d, r, be };
+  const worth = r.nmb(d.k) > 0;
+  $("#icer").innerHTML = `<span>Cost per extra QALY</span>${r.dominant ? "Cheaper and better" : r.dominated ? "Dearer and worse" : r.icer === null ? "—" : money(r.icer)}`;
+  $("#lede").textContent = r.dominant ? `The new treatment costs ${money(-r.dCost)} less per patient and gives ${n2(r.dQaly)} more QALYs. There is no trade-off to weigh.` : r.dominated ? `The new treatment costs ${money(r.dCost)} more per patient and gives ${n2(-r.dQaly)} fewer QALYs.` : `The new treatment costs ${money(r.dCost)} more per patient and gives ${n2(r.dQaly)} more QALYs, which is ${money(r.icer)} for each extra QALY.`;
+  $("#verdict").innerHTML = `<span class="chip ${worth ? "y" : "n"}">${worth ? "Worth it" : "Not worth it"} at ${money(d.k)} per QALY</span>` + (be !== null && !r.dominant ? ` <span class="chip">Worth it if the drug cost were ${money(be)} a year or less</span>` : "");
+  results(); traces(); tornado(); uncertainty(); budget();
+}
+function results() {
+  const { d, r, be } = view, a = r.a, b = r.b, row = (n, x, y, f, inc = true) => `<tr><td class="l">${n}</td><td>${f(x)}</td><td>${f(y)}</td><td>${inc ? f(x - y) : ""}</td></tr>`;
+  $("#res").innerHTML = `<table><thead><tr><th class="l">Per patient</th><th>New treatment</th><th>Current care</th><th>Difference</th></tr></thead><tbody>
+  ${row("Total cost", a.cost, b.cost, money)}${row("QALYs", a.qaly, b.qaly, (v) => n2(v))}${row("Life years", a.lifeY, b.lifeY, (v) => n2(v))}${row("Years once worse", a.timeProg, b.timeProg, (v) => n2(v))}${row("Alive at the end", a.alive, b.alive, pc)}
+  <tr class="tot"><td class="l">Cost per extra QALY</td><td colspan="2"></td><td>${r.dominant ? "Cheaper and better" : r.dominated ? "Dearer and worse" : money(r.icer)}</td></tr>
+  <tr><td class="l">Net benefit at ${money(d.k)}</td><td colspan="2"></td><td style="color:${r.nmb(d.k) > 0 ? "var(--good)" : "var(--bad)"}">${money(r.nmb(d.k))}</td></tr></tbody></table>`;
+  const n = []; if (a.cost > b.cost && a.lifeY > b.lifeY) n.push(`Part of the extra cost is simply living longer: ${n2(a.lifeY - b.lifeY)} more life years of ordinary care, not only the drug.`);
+  if (be !== null && be < d.nw.cDrug) n.push(`At ${money(d.nw.cDrug)} a year the drug is above the break-even price of ${money(be)}, a cut of ${pc(1 - be / d.nw.cDrug)}.`);
+  if (d.s.years < 15 && a.alive > 0.1) n.push(`${pc(a.alive)} of patients are still alive when the model stops, so costs and benefits after that are left out. A longer horizon would change the answer.`);
+  if (d.s.dBen !== d.s.dCost) n.push("Discounting health at a different rate from costs is unusual. Most guidelines use the same rate for both.");
+  $("#rnote").innerHTML = n.map((t) => `<p class="note">${t}</p>`).join("");
+}
+function area(id, arm, title) {
+  const { d } = view, t = trace(arm, d.s), W = 500, H = 240, L = 40, R = 10, T = 16, B = 30, n = t.rows.length - 1, end = d.s.years;
+  const x = (v) => L + (W - L - R) * v / end, y = (v) => T + (H - T - B) * (1 - v);
+  const band = (f0, f1, col, op) => `<path d="M${t.rows.map((p) => `${x(p.t)},${y(f0(p))}`).join("L")}L${[...t.rows].reverse().map((p) => `${x(p.t)},${y(f1(p))}`).join("L")}Z" fill="${col}" opacity="${op}"/>`;
+  let g = "";
+  for (let v = 0; v <= 1.0001; v += 0.25) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  const gap = end <= 10 ? 2 : end <= 25 ? 5 : 10; for (let v = 0; v <= end + 1e-9; v += gap) g += `<text x="${x(v)}" y="${H - B + 17}" text-anchor="middle">${Math.round(v)}</text>`;
+  g += band((p) => 0, (p) => p.st, "var(--new)", 0.75) + band((p) => p.st, (p) => p.st + p.pr, "var(--old)", 0.6) + band((p) => p.st + p.pr, (p) => 1, "var(--soft)", 0.22);
+  g += `<text x="${(L + W - R) / 2}" y="${H - 3}" text-anchor="middle">Years</text>`;
+  $(id).innerHTML = `<h3 style="margin-top:0">${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: share of patients stable, worse and dead over ${end} years. ${pc(t.alive)} alive at the end.">${g}</svg><p class="sm soft" style="margin-top:4px">${pc(t.alive)} alive at ${end} years, ${n2(t.lifeY)} life years each.</p>`;
+}
+function traces() { const { d } = view; area("#tn", d.nw, "New treatment"); area("#to", d.old, "Current care"); $("#to").insertAdjacentHTML("beforeend", `<div class="key"><span style="--c:var(--new);--o:.75">Stable</span><span style="--c:var(--old);--o:.6">Worse</span><span style="--c:var(--soft);--o:.22">Dead</span></div>`); }
+function tornado() {
+  const { d } = view, rows = oneWay(d.nw, d.old, d.s, d.k, SENS()), base = rows[0].base, W = 760, rowH = 30, H = rows.length * rowH + 52, L = 230, R = 16;
+  const lo = Math.min(base, ...rows.map((r) => r.lo)), hi = Math.max(base, ...rows.map((r) => r.hi)), pad = (hi - lo) * 0.08 || 1, a = lo - pad, b = hi + pad, x = (v) => L + (W - L - R) * (v - a) / (b - a);
+  let g = ""; const ticks = 4; for (let i = 0; i <= ticks; i++) { const v = a + (b - a) * i / ticks; g += `<line x1="${x(v)}" x2="${x(v)}" y1="18" y2="${H - 30}" stroke="var(--rule)"/><text x="${x(v)}" y="${H - 14}" text-anchor="middle">${short(v)}</text>`; }
+  if (a < 0 && b > 0) { const right = x(0) > L + (W - L - R) * 0.6; g += `<line x1="${x(0)}" x2="${x(0)}" y1="18" y2="${H - 30}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><text class="s" x="${x(0) + (right ? -6 : 6)}" y="30" text-anchor="${right ? "end" : "start"}">Worth it from here →</text>`; }
+  rows.forEach((r, i) => { const yy = 34 + i * rowH, l = Math.min(r.lo, r.hi), h = Math.max(r.lo, r.hi);
+    g += `<text x="${L - 10}" y="${yy + 14}" text-anchor="end" class="s">${X(r.name)}</text>`;
+    g += `<rect x="${x(l)}" y="${yy + 2}" width="${Math.max(1.5, x(Math.min(h, base)) - x(l))}" height="18" fill="var(--old)" opacity=".8"/>`;
+    g += `<rect x="${x(Math.max(l, base))}" y="${yy + 2}" width="${Math.max(1.5, x(h) - x(Math.max(l, base)))}" height="18" fill="var(--new)" opacity=".8"/>`;
+    g += `<title>${X(r.name)}: ${X(r.fmt(r.loIn))} to ${X(r.fmt(r.hiIn))}</title>`; });
+  g += `<line x1="${x(base)}" x2="${x(base)}" y1="28" y2="${H - 30}" stroke="var(--ink)" stroke-width="2"/>`;
+  $("#tor").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Which inputs move net benefit most. ${rows.slice(0, 3).map((r) => r.name).join(", ")} matter most.">${g}</svg>
+  <div class="key"><span style="--c:var(--ink)">Net benefit now, ${money(base)}</span><span style="--c:var(--new);--o:.8">Better than now</span><span style="--c:var(--old);--o:.8">Worse than now</span></div>
+  <div class="tw"><table><thead><tr><th class="l">Input</th><th class="l">Low</th><th class="l">High</th><th>Net benefit, low</th><th>Net benefit, high</th><th>Swing</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="l">${X(r.name)}</td><td class="l">${X(r.fmt(r.loIn))}</td><td class="l">${X(r.fmt(r.hiIn))}</td><td>${money(r.lo)}</td><td>${money(r.hi)}</td><td>${money(r.swing)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function uncertainty() {
+  const { d, r } = view, runs = Math.max(50, Math.min(5000, Math.round(num(S.runs)) || 1000));
+  const p = psa(d.nw, d.old, d.s, d.k, d.u, runs); view.p = p;
+  const W = 480, H = 320, L = 62, R = 14, T = 18, B = 40, qs = p.pts.map((v) => v[0]), cs = p.pts.map((v) => v[1]);
+  const qa = Math.min(0, ...qs), qb = Math.max(0, ...qs), ca = Math.min(0, ...cs), cb = Math.max(0, ...cs), pq = (qb - qa) * 0.08 || 0.1, pcst = (cb - ca) * 0.08 || 100;
+  const x = (v) => L + (W - L - R) * (v - (qa - pq)) / ((qb + pq) - (qa - pq)), y = (v) => T + (H - T - B) * (1 - (v - (ca - pcst)) / ((cb + pcst) - (ca - pcst)));
+  let g = `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--soft)"/><line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${H - B}" stroke="var(--soft)"/>`;
+  const k = d.k, qLo = qa - pq, qHi = qb + pq; g += `<line x1="${x(qLo)}" y1="${y(qLo * k)}" x2="${x(qHi)}" y2="${y(qHi * k)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  for (let i = 0; i <= 3; i++) { const v = (ca - pcst) + ((cb + pcst) - (ca - pcst)) * i / 3; g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${short(v)}</text>`; }
+  for (let i = 0; i <= 3; i++) { const v = qLo + (qHi - qLo) * i / 3; g += `<text x="${x(v)}" y="${H - B + 16}" text-anchor="middle">${n2(v)}</text>`; }
+  p.pts.forEach(([q, c]) => { g += `<circle cx="${x(q).toFixed(1)}" cy="${y(c).toFixed(1)}" r="2.2" fill="${q * k - c > 0 ? "var(--good)" : "var(--bad)"}" opacity=".5"/>`; });
+  g += `<circle cx="${x(r.dQaly)}" cy="${y(r.dCost)}" r="5.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Extra QALYs</text>`;
+  $("#plane").innerHTML = `<h3 style="margin-top:0">Each run</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Extra cost against extra QALYs for ${runs} runs. ${pc(p.pGood)} are worth it at ${money(k)}.">${g}</svg><p class="sm soft" style="margin-top:4px">Dashed line: your willingness to pay. Green runs sit below it.</p>`;
+  const kTop = d.k > 0 ? d.k * 4 : 100000, ks = Array.from({ length: 41 }, (_, i) => i * kTop / 40), cv = acceptability(p.pts, ks), W2 = 480, H2 = 320, L2 = 46;
+  const x2 = (v) => L2 + (W2 - L2 - R) * v / (ks.at(-1) || 1), y2 = (v) => T + (H2 - T - B) * (1 - v);
+  let g2 = ""; for (let v = 0; v <= 1.0001; v += 0.25) g2 += `<line x1="${L2}" x2="${W2 - R}" y1="${y2(v)}" y2="${y2(v)}" stroke="var(--rule)"/><text x="${L2 - 6}" y="${y2(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  for (let i = 0; i <= 4; i++) { const v = (ks.at(-1) || 0) * i / 4; g2 += `<text x="${x2(v)}" y="${H2 - B + 16}" text-anchor="middle">${short(v)}</text>`; }
+  g2 += `<polyline points="${cv.map(([a2, b2]) => `${x2(a2)},${y2(b2)}`).join(" ")}" fill="none" stroke="var(--new)" stroke-width="2.5"/>`;
+  g2 += `<line x1="${x2(d.k)}" x2="${x2(d.k)}" y1="${T}" y2="${H2 - B}" stroke="var(--ink)" stroke-dasharray="5 4"/><circle cx="${x2(d.k)}" cy="${y2(p.pGood)}" r="5" fill="var(--ink)"/><text class="s" x="${x2(d.k) + (d.k > ks.at(-1) * 0.6 ? -8 : 8)}" y="${y2(p.pGood) - 10}" text-anchor="${d.k > ks.at(-1) * 0.6 ? "end" : "start"}">${pc(p.pGood)}</text>`;
+  g2 += `<text x="${(L2 + W2 - R) / 2}" y="${H2 - 6}" text-anchor="middle">Willingness to pay per QALY</text>`;
+  $("#ceac").innerHTML = `<h3 style="margin-top:0">Chance it is worth it</h3><svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Chance the new treatment is worth it at each willingness to pay, ${pc(p.pGood)} at ${money(d.k)}.">${g2}</svg><p class="sm soft" style="margin-top:4px">At ${money(d.k)} per QALY, ${pc(p.pGood)} of runs say it is worth it.</p>`;
+  const un = []; if (p.pGood > 0.4 && p.pGood < 0.6) un.push("The runs are split almost evenly, so the single answer above should not be read as settled.");
+  if ((r.nmb(d.k) > 0) !== (p.pGood > 0.5)) un.push("The single answer and most of the runs disagree. That happens when the ranges are wide or the result sits near the line.");
+  if (d.u.probN && d.u.probN < 30) un.push("Very few patients behind the chances makes the ranges extremely wide.");
+  $("#unote").innerHTML = un.map((t) => `<p class="note">${t}</p>`).join("");
+}
+function budget() {
+  const { d } = view, e = problems(d).filter(([k]) => /^(population|share|growth|up\d)$/.test(k));
+  if (e.length) { $("#bi").innerHTML = `<p class="err">${[...new Set(e.map((v) => v[1]))].join(" ")}</p>`; $("#bich").innerHTML = ""; return; }
+  const r = impact(d.b, d.nw, d.old, d.s); view.bi = r;
+  $("#bi").innerHTML = `<table><thead><tr><th class="l">Year</th><th>Eligible patients</th><th>On the new treatment</th><th>With it</th><th>Without it</th><th>Extra cost</th></tr></thead><tbody>${r.rows.map((x) => `<tr><td class="l">Year ${x.year}</td><td>${n0(x.pop)}</td><td>${pc(x.take)}</td><td>${money(x.withNew)}</td><td>${money(x.without)}</td><td style="color:${x.diff > 0 ? "var(--bad)" : "var(--good)"}">${money(x.diff)}</td></tr>`).join("")}<tr class="tot"><td class="l">Five years</td><td></td><td></td><td>${money(r.totalNew)}</td><td>${money(r.totalOld)}</td><td style="color:${r.diff > 0 ? "var(--bad)" : "var(--good)"}">${money(r.diff)}</td></tr></tbody></table>
+  <p class="sm soft" style="margin-top:10px">Yearly cost per patient: ${money(r.perNew)} on the new treatment against ${money(r.perOld)} on current care, a difference of ${money(r.perNew - r.perOld)}.</p>`;
+  const W = 760, H = 230, L = 64, R = 14, T = 16, B = 34, top = Math.max(...r.rows.map((x) => Math.max(x.withNew, x.without))) * 1.12 || 1, bw = (W - L - R) / r.rows.length;
+  let g = ""; for (let i = 0; i <= 3; i++) { const v = top * i / 3; g += `<line x1="${L}" x2="${W - R}" y1="${T + (H - T - B) * (1 - v / top)}" y2="${T + (H - T - B) * (1 - v / top)}" stroke="var(--rule)"/><text x="${L - 6}" y="${T + (H - T - B) * (1 - v / top) + 4}" text-anchor="end">${short(v)}</text>`; }
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  r.rows.forEach((x, i) => { const x0 = L + i * bw, w = bw * 0.33;
+    g += `<rect x="${x0 + bw * 0.12}" y="${y(x.without)}" width="${w}" height="${Math.max(0, H - B - y(x.without))}" fill="var(--old)" opacity=".8"/><rect x="${x0 + bw * 0.5}" y="${y(x.withNew)}" width="${w}" height="${Math.max(0, H - B - y(x.withNew))}" fill="var(--new)" opacity=".85"/><text x="${x0 + bw / 2}" y="${H - B + 17}" text-anchor="middle">Year ${x.year}</text>`; });
+  $("#bich").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Yearly payer cost with and without the new treatment, five years, ${money(r.diff)} extra in total.">${g}</svg><div class="key"><span style="--c:var(--old);--o:.8">Without it</span><span style="--c:var(--new);--o:.85">With it</span></div>`;
+}
+function summary() {
+  const { d, r, be, p, bi } = view;
+  return ["Cost-effectiveness and budget impact (proof of concept, made-up inputs)",
+    `New treatment: ${money(r.a.cost)}, ${n2(r.a.qaly)} QALYs. Current care: ${money(r.b.cost)}, ${n2(r.b.qaly)} QALYs.`,
+    r.dominant ? "The new treatment is cheaper and better." : r.dominated ? "The new treatment is dearer and worse." : `Cost per extra QALY: ${money(r.icer)}.`,
+    `At ${money(d.k)} per QALY: ${r.nmb(d.k) > 0 ? "worth it" : "not worth it"} (net benefit ${money(r.nmb(d.k))}).`,
+    be !== null ? `Break-even drug cost: ${money(be)} a year.` : "",
+    p ? `Uncertainty: ${pc(p.pGood)} of ${p.pts.length} runs say it is worth it.` : "",
+    bi ? `Payer: ${money(bi.diff)} extra over five years for ${n0(bi.eligible)} eligible patients.` : "",
+    `Horizon ${d.s.years} years, cycle ${d.s.cycle} years, discount ${pcx(d.s.dCost)} costs and ${pcx(d.s.dBen)} health.`].filter(Boolean).join("\n");
+}
+const M = $("#main"), soon = () => { clearTimeout(timer); timer = setTimeout(run, 260); };
+M.addEventListener("input", (ev) => { const t = ev.target; if (t.dataset.u !== undefined) S.uptake[+t.dataset.u] = t.value; else if (t.dataset.g) S[t.dataset.g][t.dataset.k] = t.value; else if (t.dataset.k) S[t.dataset.k] = t.value; else return; if (t.dataset.k === "cur") return page(); soon(); });
+M.addEventListener("change", (ev) => { if (ev.target.dataset.k === "cycle") soon(); });
+M.addEventListener("click", async (ev) => { const b = ev.target.closest("[data-a]"); if (!b) return;
+  if (b.dataset.a === "reset") { S = BASE(); page(); scrollTo(0, 0); }
+  if (b.dataset.a === "copy") { let t = "Fix the numbers first."; if (view) try { await navigator.clipboard.writeText(summary()); t = "Copied."; } catch { t = "Your browser blocked copying."; } $("#said").textContent = t; } });
+page();
+
+</script></body></html>
